@@ -1,0 +1,54 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: purple;
+}
+
+h1 {
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+h2 {
+    padding-bottom: 20px;
+}
+
+p {
+    font-size: 20px;
+    line-height: 23px;
+}
+
+main {
+    flex: 1;
+    background-color: lightgray;
+}
+
+.scriptures {
+    background-color: purple;
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+.nephi-container, .heleman-container {
+    background-color: white;
+    /* border: 1px solid; */
+    margin: 10px;
+    padding: 20px;
+}
+
+footer {
+    background-color: purple;
+    color: white;
+}

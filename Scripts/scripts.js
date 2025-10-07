@@ -13,3 +13,8 @@ document.getElementById("lastModified").textContent =
 
 // Styling the lastModified element
 document.getElementById("lastModified").style.color = "yellow";
+
+
+const variableName = document.lastModified; // Get the last modified date of the document
+// console.log('This page was last modified on: ' + variableName); // Print the last modified date to the console
+document.getElementById('').textContent = 'Last Modified: ' + variableName; // Optionally set the text of an element with id 'last-modified'

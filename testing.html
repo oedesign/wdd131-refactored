@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    input {
+        padding: 10px;
+    }
+</style>
+<body>
+<main>
+    <form action="">
+        <label for="shoplist">Enter a list of shoplist:</label>
+        <input type="text" id="shoplist" name="shoplist">
+        <button id="btn">Press Enter</button>
+    </form>
+<script>
+    const inpt = document.getElementById('shoplist');
+    const btn = document.getElementById('btn');
+
+    btn.addEventListener('click', function() {
+        const enter = inpt.value.trim();
+
+        if (enter === '') {
+            window.alert('Enter a shoplist')
+            inpt.focus();
+            return;
+        }
+
+        const list = document.createElement('li');
+        list.textContent = 'enter';
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = '❌';
+
+    });
+</script>
+</body>
+</html>

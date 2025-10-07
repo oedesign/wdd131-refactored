@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping List - Top 10</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    } 
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Acme, Arial, sans-serif;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    main {
+      margin: 1rem auto;
+      border: 1px solid rgb(0 0 0 / 0.1);
+      padding: 1rem;
+      background-color: #ddd;
+      display: flex;
+      flex-direction: column;
+    }
+
+    input,
+    button {
+      padding: 0.5rem;
+    }
+
+    button {
+      margin: 0.5rem 0;
+      cursor: pointer;
+      border: none;
+      background-color: #f9f9f9;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #ccc;
+    }
+
+    ul {
+      margin: 1rem;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #eee;
+      margin: 0.5rem 0;
+      padding: 0.5rem;
+      border-radius: 5px;
+    }
+
+    .delete {
+      background: none;
+      border: none;
+      color: #f44336;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .delete:hover {
+      transform: scale(1.2);
+    }
+
+    @media only screen and (min-width: 32.5em) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      main {
+        width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🛒 Shopping List - Top 10</h1>
+  <main>
+    <label for="item">Enter Item:</label>
+    <input type="text" id="item" placeholder="Milk">
+    <button type="submit" id="addBtn">Add Item</button>
+    <ul id="list"></ul>
+  </main>
+
+  <script>
+    const input = document.querySelector('#item');
+    const addBtn = document.querySelector('#addBtn');
+    const list = document.querySelector('#list');
+
+    addBtn.addEventListener('click', function() {
+      const item = input.value.trim();
+
+      // Check if input is not empty
+      if (item === '') {
+        alert('Please enter an item!');
+        input.focus();
+        return;
+      }
+
+      // Create list item and delete button
+      const li = document.createElement('li');
+      const deleteBtn = document.createElement('button');
+
+      li.textContent = item;
+      deleteBtn.textContent = '❌';
+      deleteBtn.classList.add('delete');
+
+      // Append delete button to list item
+      li.appendChild(deleteBtn);
+      list.appendChild(li);
+
+      // Clear and focus input
+      input.value = '';
+      input.focus();
+
+      // Delete functionality
+      deleteBtn.addEventListener('click', () => {
+        list.removeChild(li);
+      });
+    });
+  </script>
+</body>
+</html>
